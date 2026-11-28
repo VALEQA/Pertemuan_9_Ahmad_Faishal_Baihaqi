@@ -1,30 +1,30 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:pertemuan9/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Halaman menampilkan identitas mahasiswa', (tester) async {
+    await tester.pumpWidget(const Pertemuan9App());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Ahmad Faishal Baihaqi'), findsOneWidget);
+    expect(find.text('20240801192'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('Counter bertambah lalu reset', (tester) async {
+    await tester.pumpWidget(const Pertemuan9App());
+
+    expect(find.text('Jumlah klik: 0'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Tambah'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tambah'));
     await tester.pump();
+    expect(find.text('Jumlah klik: 1'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.ensureVisible(find.text('Reset'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reset'));
+    await tester.pump();
+    expect(find.text('Jumlah klik: 0'), findsOneWidget);
   });
 }

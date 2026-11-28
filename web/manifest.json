@@ -1,11 +1,11 @@
 {
-    "name": "pertemuan9",
-    "short_name": "pertemuan9",
+    "name": "Pertemuan 9 \u2014 Ahmad Faishal Baihaqi",
+    "short_name": "Pertemuan 9",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Tugas Pemrograman Mobile Pertemuan 9 \u2014 Ahmad Faishal Baihaqi (20240801192).",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
